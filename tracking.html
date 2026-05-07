@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Dashboard Page | SITTA</title>
+        <title>Tracking Page | SITTA</title>
         <link rel="stylesheet" href="css/style.css" />
     </head>
     <body onload="tracking()">
@@ -22,10 +22,19 @@
                     <a href="stock.html">
                         <div class="nav-menu">STOCK</div>
                     </a>
+                    <button type="button" onclick="logout()">
+                        <div class="nav-menu"><img class="icons" src="./assets/icons/logout.png" alt="Log Out" srcset="" /></div>
+                    </button>
                 </div>
             </nav>
             <main>
-
+                <div class="form-group">
+                    <label for="search">NOMOR DELIVERY ORDER</label>
+                    <input type="text" name="search" id="search" placeholder="Silahkan input nomor delivery order disini ..." />
+                </div>
+                <div class="search-result-container">
+                    
+                </div>
             </main>
         </div>
 

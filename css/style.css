@@ -98,6 +98,11 @@ form button span {
     font-weight: 400;
 }
 
+img.icons {
+    display: inline;
+    height: .7rem;
+}
+
 /* CSS FOR PAGE BAR  */
 
 nav {
@@ -136,7 +141,12 @@ nav .nav-list a {
     text-decoration: none;
 }
 
-nav .nav-list a .nav-menu {
+nav .nav-list button {
+    border: none;
+    background-color: transparent;
+}
+
+nav .nav-list .nav-menu {
     padding: 0.7rem 1.5rem;
     color: var(--color-text-primary);
     border: 1px solid var(--color-light);
@@ -146,18 +156,18 @@ nav .nav-list a .nav-menu {
     transition:
         border 0.5s,
         color 0.5s,
-        background-color 0.5s;
-    box-shadow: 0.5s;
+        background-color 0.5s,
+        box-shadow 0.5s;
 }
 
-nav a .nav-menu:hover {
+nav .nav-list .nav-menu:hover {
     color: var(--color-primary);
     border: 1px solid var(--color-light);
     background-color: var(--color-light);
     box-shadow: var(--shadow-soft);
 }
 
-nav a .nav-menu.active {
+nav .nav-list .nav-menu.active {
     color: var(--color-primary);
     border: 1px solid var(--color-light);
     background-color: var(--color-light);
@@ -167,7 +177,7 @@ nav a .nav-menu.active {
 main {
     min-height: 100vh;
     width: 100%;
-    padding: calc(9vh + 1rem) 1rem 1rem 1rem;
+    padding: calc(9vh + 1rem) 1.5rem 1rem 1.5rem;
 }
 
 /* CSS FOR index.html  */
@@ -227,17 +237,59 @@ main {
     width: 100vw;
 }
 
-.tracking-container main .tracking-welcome {
-    width: 100%;
-    height: calc(91vh - 2rem);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: 20px;
+.tracking-container main .search-result {
+    border: 1px solid var(--color-light);
+    padding: 1rem;
+    border-radius: 10px;
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 1rem ;
 }
 
-.tracking-container main .tracking-welcome span {
-    display: block;
-    font-size: 1.2rem;
+.tracking-container main .search-result .search-result-metadata {
+    display: grid; 
+    gap: 20px; 
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+.history-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.history-container .history{
+    padding: 0 1rem 1rem 1rem;
+    position: relative;
+    display: flex;
+    gap: 10px;
+}
+
+.history-container .history .history-description span {
+    font-size: 0.75rem
+}
+
+.history-container .history .history-dot{
+    flex-shrink: 0;
+    height: inherit;
+    width: 20px;
+    position: relative;
+}
+
+.history-container .history .history-dot::before{
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 5px;
+    background-color: var(--color-primary);
+    position: absolute;
+}
+
+.history-container .history.history:not(:last-child) .history-dot::after{
+    content: '';
+    position: absolute;
+    background-color: var(--color-primary);
+    height: calc(100% + 12px);
+    width: 2px;
+    top: 5px;
+    left: 3.5px;
+    
 }
