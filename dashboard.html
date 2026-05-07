@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Dashboard Page | SITTA</title>
+        <link rel="stylesheet" href="css/style.css" />
+    </head>
+    <body onload="dashboard()">
+        <div class="dashboard-container">
+            <nav>
+                <div class="nav-title">
+                    <span>SITTA</span>
+                </div>
+                <div class="nav-list">
+                    <a href="dashboard.html">
+                        <div class="nav-menu active">DASHBOARD</div>
+                    </a>
+                    <a href="tracking.html">
+                        <div class="nav-menu">TRACKING</div>
+                    </a>
+                    <a href="stock.html">
+                        <div class="nav-menu">STOCK</div>
+                    </a>
+                </div>
+            </nav>
+            <main>
+                <div class="dashboard-welcome">
+                    <div>
+                        <img src="./assets/images/dashboard.svg" alt="Dashboard Welcome SVG" width="400" />
+                    </div>
+                    <span class="greeting"></span>
+                </div>
+            </main>
+        </div>
+
+        <script src="js/data.js" type="module"></script>
+        <script src="js/script.js" type="module"></script>
+    </body>
+</html>

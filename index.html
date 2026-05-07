@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Login Page | SITTA</title>
+        <link rel="stylesheet" href="css/style.css" />
+    </head>
+    <body onload="index()">
+        <div class="login-container">
+            <div class="login-box">
+                <div class="alert-container"></div>
+                <span class="login-title">LOGIN PAGE</span>
+                <span class="login-subtitle">SITTA WEB APPS</span>
+                <br />
+                <form id="formLogin">
+                    <div class="form-group">
+                        <label for="username">USERNAME</label>
+                        <input type="text" name="username" id="username" placeholder="Username" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="username">PASSWORD</label>
+                        <input type="text" name="password" id="password" placeholder="Password" required />
+                    </div>
+                    <br />
+                    <button type="submit">
+                        <span>LOGIN</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <script src="js/data.js" type="module"></script>
+        <script src="js/script.js" type="module"></script>
+    </body>
+</html>
