@@ -124,6 +124,116 @@ function stock() {
         window.location.href = "index.html";
         return;
     }
+
+    const covers = new Map();
+
+    const stockItemHTML = (stock) => {
+        return `
+        <div class="stock-item">
+            <img src="./assets/${stock.cover}" alt="Sampul Buku" />
+            <div class="stock-item-title">
+                <h3>${stock.namaBarang}</h3>
+                <span>${stock.kodeBarang}</span>
+            </div>
+            <div>
+                <div class="form-group">
+                    <label>Kode Lokasi</label>
+                    <input type="text" disabled value="${stock.kodeLokasi}">
+                </div>
+                <div class="form-group">
+                    <label>Jenis Barang</label>
+                    <input type="text" disabled value="${stock.jenisBarang}">
+                </div>
+                <div class="form-group">
+                    <label>Edisi</label>
+                    <input type="text" disabled value="${stock.edisi}">
+                </div>
+                <div class="form-group">
+                    <label>Stock</label>
+                    <input type="text" disabled value="${stock.stok}">
+                </div>
+            </div>
+        </div>
+        `;
+    };
+
+    const addItemHTML = () => {
+        return `
+        <div class="stock-item">
+            <form id="formStock">
+                <label for="cover">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                        <!--!Font Awesome Free v7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
+                        <path
+                            d="M160 144C151.2 144 144 151.2 144 160L144 480C144 488.8 151.2 496 160 496L480 496C488.8 496 496 488.8 496 480L496 160C496 151.2 488.8 144 480 144L160 144zM96 160C96 124.7 124.7 96 160 96L480 96C515.3 96 544 124.7 544 160L544 480C544 515.3 515.3 544 480 544L160 544C124.7 544 96 515.3 96 480L96 160zM224 192C241.7 192 256 206.3 256 224C256 241.7 241.7 256 224 256C206.3 256 192 241.7 192 224C192 206.3 206.3 192 224 192zM360 264C368.5 264 376.4 268.5 380.7 275.8L460.7 411.8C465.1 419.2 465.1 428.4 460.8 435.9C456.5 443.4 448.6 448 440 448L200 448C191.1 448 182.8 443 178.7 435.1C174.6 427.2 175.2 417.6 180.3 410.3L236.3 330.3C240.8 323.9 248.1 320.1 256 320.1C263.9 320.1 271.2 323.9 275.7 330.3L292.9 354.9L339.4 275.9C343.7 268.6 351.6 264.1 360.1 264.1z"
+                        />
+                    </svg>
+                    <span>Klik untuk mengupload gambar</span>
+                </label>
+                <input type="file" name="cover" id="cover" accept="image/*" hidden />
+                <div class="form-group">
+                    <label for="namaBarang">Nama Barang</label>
+                    <input required type="text" name="namaBarang" id="namaBarang" placeholder="Nama Barang" />
+                </div>
+                <div class="form-group">
+                    <label for="kodeBarang">Kode Barang</label>
+                    <input required type="text" name="kodeBarang" id="kodeBarang" placeholder="Kode Barang" />
+                </div>
+                <div class="form-group">
+                    <label for="kodeLokasi">Kode Lokasi</label>
+                    <input required type="text" name="kodeLokasi" id="kodeLokasi" placeholder="Kode Lokasi" />
+                </div>
+                <div class="form-group">
+                    <label for="jenisBarang">Jenis Barang</label>
+                    <input required type="text" name="jenisBarang" id="jenisBarang" placeholder="Jenis Barang" />
+                </div>
+                <div class="form-group">
+                    <label for="edisi">Edisi</label>
+                    <input required type="text" name="edisi" id="edisi" placeholder="Edisi" />
+                </div>
+                <div class="form-group">
+                    <label for="stock">Stock</label>
+                    <input required type="text" name="stock" id="stock" placeholder="Stock" />
+                </div>
+                <button type="submit">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                        <!--!Font Awesome Free v7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
+                        <path
+                            fill="#FFF"
+                            d="M320 576C461.4 576 576 461.4 576 320C576 178.6 461.4 64 320 64C178.6 64 64 178.6 64 320C64 461.4 178.6 576 320 576zM296 408L296 344L232 344C218.7 344 208 333.3 208 320C208 306.7 218.7 296 232 296L296 296L296 232C296 218.7 306.7 208 320 208C333.3 208 344 218.7 344 232L344 296L408 296C421.3 296 432 306.7 432 320C432 333.3 421.3 344 408 344L344 344L344 408C344 421.3 333.3 432 320 432C306.7 432 296 421.3 296 408z"
+                        />
+                    </svg>
+                </button>
+            </form>
+        </div>
+        `;
+    };
+
+    const $list = document.querySelector(".stock-list");
+
+    $list.innerHTML = dataBahanAjar.map((stock) => stockItemHTML(stock)).join('') + addItemHTML();
+    
+    const $form = document.getElementById("formStock");
+    $form.addEventListener("submit", async function (ev) {
+        ev.preventDefault();
+        
+        const data = new FormData($form);
+        const cover = data.get('cover');
+
+        covers.set(cover.name, cover);
+
+        dataBahanAjar.push({
+            kodeLokasi: data.get("kodeLokasi"),
+            kodeBarang: data.get("kodeBarang"),
+            namaBarang: data.get("namaBarang"),
+            jenisBarang: data.get("jenisBarang"),
+            edisi: data.get("edisi"),
+            stok: data.get("stock"),
+            cover : cover.name
+        });
+
+        $list.innerHTML = dataBahanAjar.map((stock) => stockItemHTML(stock)).join('') + addItemHTML() ;
+    });
 }
 window.stock = stock;
 
@@ -134,7 +244,8 @@ function tracking() {
     }
 
     const searchResultHTML = (result) => {
-        return `<div class="search-result">
+        return `
+        <div class="search-result">
             <div>
                 <h2 class="search-result-title">2023001234</h2>
                 <span class="search-result-subtitle" style="font-size: 0.8rem">TRACKING</span>
@@ -173,8 +284,9 @@ function tracking() {
             </div>
             <br />
             <div class="history-container">
-                ${result.perjalanan.map((history) => {
-                    return `
+                ${result.perjalanan
+                    .map((history) => {
+                        return `
                     <div class="history">
                         <div class="history-dot"></div>
                         <div class="history-description">
@@ -183,7 +295,8 @@ function tracking() {
                         </div>
                     </div>
                     `;
-                }).join('')}
+                    })
+                    .join("")}
             </div>
         </div>
         `;
@@ -198,7 +311,7 @@ function tracking() {
             </span>
         </div>
         `;
-    }
+    };
 
     const $search = document.getElementById("search");
     const $container = document.querySelector(".search-result-container");
